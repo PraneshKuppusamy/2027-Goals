@@ -614,6 +614,7 @@ h1, h2, h3 { font-weight: 400; }
   .year { font-size: 4.6rem; }
 }
 .navrow { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.syncchip[hidden] { display: none; }
 .syncchip { font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; min-height: 36px; padding: .3rem .85rem; }
 .syncchip.ok { background: color-mix(in srgb, var(--p2) 18%, var(--surface)); border-color: color-mix(in srgb, var(--p2) 40%, var(--line)); }
 .syncchip.err { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); border-color: var(--danger); color: var(--danger); }
@@ -2115,8 +2116,8 @@ h1, h2, h3 { font-weight: 400; }
   /* ---------- Cloud sync (optional): Supabase email and password ----------
      Leave both blank to keep everything in this browser only. Fill them in with your project's
      URL and anon public key (Project Settings > API) to sync across devices. */
-  var SB_URL = '';
-  var SB_KEY = '';
+  var SB_URL = 'https://ypqeukjikmlfcncznzud.supabase.co';
+  var SB_KEY = 'sb_publishable_x9uhJqZir_2B3TWD4zjfjg_U9HB0UkT';
   var SYNC_KEY = KEY + '.sync';
   var syncOn = !!(SB_URL && SB_KEY);
   var sync = { session: null, base: null, dirty: false };
@@ -2139,7 +2140,7 @@ h1, h2, h3 { font-weight: 400; }
   function httpError(r) {
     return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.message || j.msg || j.error_description || j.error || ('HTTP ' + r.status)); });
   }
-  function hdrs(tok) { return { apikey: SB_KEY, Authorization: 'Bearer ' + (tok || SB_KEY), 'Content-Type': 'application/json' }; }
+  function hdrs(tok) { var h = { apikey: SB_KEY, 'Content-Type': 'application/json' }; if (tok) h.Authorization = 'Bearer ' + tok; return h; }
   function setSession(j) {
     var old = sync.session || {};
     sync.session = { access: j.access_token, refresh: j.refresh_token || old.refresh, exp: Date.now() + (j.expires_in || 3600) * 1000,
